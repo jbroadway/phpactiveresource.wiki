@@ -34,7 +34,7 @@ $n = new Notification (array (
             'address' => 'joe@example.com'
         )
     )
-);
+));
 
 // send the message
 $n->save ();

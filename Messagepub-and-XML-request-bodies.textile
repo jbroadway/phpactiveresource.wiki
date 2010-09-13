@@ -42,4 +42,55 @@ $n->save ();
 ?>
 </pre>
 
+h2. Attributes and repeating tags in XML
+
+phpActiveResource supports XML tag attributes by adding an @ symbol at the start of the array key, for example:
+
+<pre>
+array (
+    'tagname' => array (
+        '@attr' => 'value 1',
+        'subtag' => 'value 2'
+    )
+);
+</pre>
+
+That would generate the following XML:
+
+<pre>
+<tagname attr="value 1">
+    <subtag>value 2</subtag>
+</tagname>
+</pre>
+
+You can also use repeating tags with sub-arrays like this:
+
+<pre>
+array (
+    'top' => array (
+        'sub' => array (
+            array ('foo' => 'bar', 'bar' => 'foo'),
+            array ('foo' => 'asdf', 'bar' => 'fdsa')
+        )
+    )
+);
+</pre>
+
+That will generate the following XML:
+
+<pre>
+<top>
+    <sub>
+        <foo>bar</foo>
+        <bar>foo</bar>
+    </sub>
+    <sub>
+        <foo>asdf</foo>
+        <bar>fdsa</bar>
+    </sub>
+</top>
+</pre>
+
+It does this because it sees the sub-arrays are not associative arrays, and so it reuses the parent tag for each of them.
+
 The rest is standard phpActiveResource stuff, so see the other pages for those examples.

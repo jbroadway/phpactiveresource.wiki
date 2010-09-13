@@ -1,0 +1,45 @@
+The latest code includes a new @request_format@ property that allows you to specify whether you'd like POST requests to be sent in the usual POST parameter format (the default) or in XML which some sites require.
+
+Messagepub.com uses XML, so their API serves as a good example of using this feature. First, the setup:
+
+<pre>
+<?php
+
+require_once ('ActiveResource.php');
+
+define ('MESSAGEPUB_URL', 'https://APIKEY@messagepub.com/');
+
+class Notification extends ActiveResource {
+    var $site = MESSAGEPUB_URL;
+    var $request_format = 'xml';
+}
+
+?>
+</pre>
+
+And now you can use phpActiveResource to connect to the messagepub.com API like so:
+
+<pre>
+<?php
+
+require_once ('Messagepub.php');
+
+$n = new Notification (array (
+    'body' => 'Message body goes here...',
+    'subject' => 'Subject line for emails',
+    'recipients' => array (
+        'recipient' => array (
+            'position' => 1,
+            'channel' => 'email',
+            'address' => 'joe@example.com'
+        )
+    )
+);
+
+// send the message
+$n->save ();
+
+?>
+</pre>
+
+The rest is standard phpActiveResource stuff, so see the other pages for those examples.
